@@ -31,12 +31,22 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "accounts",
+    "sec0_dashboard",
+    "sec1_reference",
+    "sec2_portfolio",
+    "sec3_applications",
+    "sec4_agreements",
+    "sec5_finance",
+    "sec6_maintenance",
+    "sec7_analytics",
+    "optional_features",
 ]
 
 MIDDLEWARE = [

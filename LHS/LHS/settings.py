@@ -37,16 +37,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "accounts",
-    "sec0_dashboard",
-    "sec1_reference",
-    "sec2_portfolio",
-    "sec3_applications",
-    "sec4_agreements",
-    "sec5_finance",
-    "sec6_maintenance",
-    "sec7_analytics",
-    "optional_features",
 ]
 
 MIDDLEWARE = [
@@ -75,10 +65,6 @@ TEMPLATES = [
         },
     },
 ]
-
-AUTH_USER_MODEL = "accounts.User"
-LOGIN_URL = "admin:login"
-LOGIN_REDIRECT_URL = "sec0_dashboard:dashboard"
 
 WSGI_APPLICATION = 'LHS.wsgi.application'
 

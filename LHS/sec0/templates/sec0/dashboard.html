@@ -1,0 +1,53 @@
+{% extends "C:\Users\user\Desktop\TPs\LHS\LHS-\LHS\templates\base.html" %}
+
+{% block title %}Dashboard - London Student Living{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ request.user.username }}</h1>
+    <p>Role: <strong>{{ request.user.get_role_display }}</strong></p>
+
+    <section>
+        <h2>Role Overview</h2>
+
+        {% if request.user.role == "STUDENT" %}
+            <ul>
+                <li>Active Applications: {{ stats.applications|default:0 }}</li>
+                <li>Current Agreement: {{ stats.agreement|default:"None" }}</li>
+                <li>Open Maintenance Requests: {{ stats.maintenance|default:0 }}</li>
+            </ul>
+
+        {% elif request.user.role == "RESIDENCE_MANAGER" or request.user.role == "ACCOMMODATION_OFFICER" %}
+            <ul>
+                <li>Total Residences: {{ stats.residences|default:0 }}</li>
+                <li>Available Rooms: {{ stats.available_rooms|default:0 }}</li>
+                <li>Pending Applications: {{ stats.pending_applications|default:0 }}</li>
+            </ul>
+
+        {% elif request.user.role == "FINANCE_OFFICER" %}
+            <ul>
+                <li>Unpaid Invoices: {{ stats.unpaid_invoices|default:0 }}</li>
+                <li>Overdue Payments: {{ stats.overdue_payments|default:0 }}</li>
+            </ul>
+
+        {% elif request.user.role == "RECEPTION" %}
+            <ul>
+                <li>Scheduled Check-ins Today: {{ stats.checkins_today|default:0 }}</li>
+                <li>Scheduled Check-outs Today: {{ stats.checkouts_today|default:0 }}</li>
+            </ul>
+
+        {% elif request.user.role == "MAINTENANCE" %}
+            <ul>
+                <li>Open Work Orders: {{ stats.open_work_orders|default:0 }}</li>
+                <li>Urgent Issues: {{ stats.urgent_issues|default:0 }}</li>
+            </ul>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>Quick Access</h2>
+        <ul>
+            <li><a href="{% url 'admin:index' %}">Admin Panel</a></li>
+            <!-- Add links to sec1–sec7 here as you build each app -->
+        </ul>
+    </section>
+{% endblock %}

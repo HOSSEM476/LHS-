@@ -64,7 +64,7 @@ ROOT_URLCONF = 'LHS.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -77,9 +77,9 @@ TEMPLATES = [
 ]
 
 AUTH_USER_MODEL = "accounts.User"
-LOGIN_URL = "admin:login"
+LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "sec0:dashboard"
-
+LOGOUT_REDIRECT_URL = "accounts:login"
 WSGI_APPLICATION = 'LHS.wsgi.application'
 
 

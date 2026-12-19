@@ -1,0 +1,88 @@
+{# ---------------------------------------------------------------
+   base.html
+   Goal: the common layout of all Section 1 pages
+   (style, menu, messages). Other templates extend it and only
+   fill the blocks "title" and "content".
+   --------------------------------------------------------------- #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {# Block "title": each page can change the browser tab title #}
+  <title>{% block title %}London Student Living{% endblock %}</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f6f8; }
+
+    /* Top menu */
+    nav { background: #1f3a5f; padding: 12px 24px; }
+    nav a { color: #fff; margin-right: 16px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    nav .user { color: #fff; float: right; }
+
+    /* White box in the middle of the page */
+    main { max-width: 1100px; margin: 24px auto; background: #fff;
+           padding: 24px; border-radius: 8px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #eef1f5; }
+
+    /* Buttons (links and <button> look the same) */
+    .btn { display: inline-block; padding: 6px 12px; background: #1f3a5f;
+           color: #fff; border: 0; border-radius: 4px;
+           text-decoration: none; cursor: pointer; font-size: 14px; }
+    .btn-danger { background: #b3261e; }
+    .btn-grey { background: #6b7280; }
+
+    /* Messages: Django gives the class "success" or "error" */
+    .messages { padding: 0; }
+    .messages li { padding: 8px 12px; margin-bottom: 8px;
+                   border-radius: 4px; list-style: none; }
+    .messages .success { background: #d9f2e0; }
+    .messages .error { background: #f8d7da; }
+
+    /* Form errors */
+    .errorlist { color: #b3261e; margin: 0 0 4px; padding-left: 16px; }
+    form p { margin-bottom: 12px; }
+    form label { display: block; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  {# ---------- MENU ---------- #}
+  <nav>
+    {# {% url 'sec1:...' %} uses the URL names from sec1/urls.py #}
+    <a href="{% url 'sec1:residence_list' %}">Residences</a>
+    <a href="{% url 'sec1:university_list' %}">Universities</a>
+    <a href="{% url 'sec1:period_list' %}">Academic periods</a>
+    <a href="{% url 'sec1:accommodation_type_list' %}">Accommodation types</a>
+
+    {# Show the user name and role only if someone is logged in #}
+    {% if user.is_authenticated %}
+      {# get_role_display = readable role, example "Residence Manager" #}
+      <span class="user">{{ user.username }} ({{ user.get_role_display }})</span>
+    {% endif %}
+  </nav>
+
+  <main>
+    {# ---------- MESSAGES (success / error) ---------- #}
+    {# This is where messages.success(...) and messages.error(...) appear #}
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}
+          <li class="{{ m.tags }}">{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {# ---------- PAGE CONTENT ---------- #}
+    {# Block "content": each page puts its own HTML here #}
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

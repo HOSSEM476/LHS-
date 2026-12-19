@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ item_name }}{% endblock %}
+
+{% block content %}
+{# "object" exists only when we edit, so one template works for create and edit #}
+<h1>{% if object %}Edit{% else %}New{% endif %} {{ item_name|lower }}</h1>
+
+<form method="post">
+  {# Required in every POST form (protection against fake requests) #}
+  {% csrf_token %}
+
+  {# Errors not linked to one field (example: end date before start date) #}
+  {{ form.non_field_errors }}
+
+  {# Each field with its label and its own errors #}
+  {{ form.as_p }}
+
+  <button class="btn" type="submit">Save</button>
+  <a class="btn btn-grey" href="{% url list_url %}">Cancel</a>
+</form>
+{% endblock %}

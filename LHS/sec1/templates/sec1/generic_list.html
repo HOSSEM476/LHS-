@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+{# ---------- SEARCH + FILTERS ---------- #}
+<form method="get" style="margin-bottom:16px">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search...">
+
+  {# NEW: one drop-down for each filter defined in the view #}
+  {% for f in filter_boxes %}
+    <select name="{{ f.name }}">
+      <option value="">All: {{ f.label|lower }}</option>
+      {% for opt in f.options %}
+        <option value="{{ opt }}" {% if opt == f.selected %}selected{% endif %}>{{ opt }}</option>
+      {% endfor %}
+    </select>
+  {% endfor %}
+
+  <button class="btn" type="submit">Search</button>
+  <a class="btn btn-grey" href="{% url list_url %}">Reset</a>
+</form>
+
+{# ---------- BUTTONS ---------- #}
+<p>
+  <a class="btn" href="{% url create_url %}">+ Add {{ item_name|lower }}</a>
+  {# query_string = search + filters, so the print page has the same rows #}
+  <a class="btn btn-grey" target="_blank"
+     href="{% url print_url %}?{{ query_string }}">Print list</a>
+</p>
+
+{# ---------- TABLE ---------- #}
+<table>
+  <tr>
+    {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+    <th>Actions</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+    <td>
+      {# NEW: the View link appears only if the entity has a detail page #}
+      {% if detail_url %}
+        <a href="{% url detail_url row.obj.pk %}">View</a> |
+      {% endif %}
+      <a href="{% url update_url row.obj.pk %}">Edit</a> |
+      <a href="{% url delete_url row.obj.pk %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="{{ headers|length|add:1 }}">No records found.</td></tr>
+  {% endfor %}
+</table>
+
+{# ---------- PAGES ---------- #}
+{% if is_paginated %}
+<p>
+  {% if page_obj.has_previous %}
+    <a href="?{{ query_string }}&page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?{{ query_string }}&page={{ page_obj.next_page_number }}">Next &raquo;</a>
+  {% endif %}
+</p>
+{% endif %}
+{% endblock %}

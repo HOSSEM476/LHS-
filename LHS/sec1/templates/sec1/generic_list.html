@@ -8,12 +8,11 @@
 <form method="get" style="margin-bottom:16px">
   <input type="text" name="q" value="{{ q }}" placeholder="Search...">
 
-  {# NEW: one drop-down for each filter defined in the view #}
   {% for f in filter_boxes %}
     <select name="{{ f.name }}">
       <option value="">All: {{ f.label|lower }}</option>
       {% for opt in f.options %}
-        <option value="{{ opt }}" {% if opt == f.selected %}selected{% endif %}>{{ opt }}</option>
+        <option value="{{ opt.value }}" {% if opt.selected %}selected{% endif %}>{{ opt.text }}</option>
       {% endfor %}
     </select>
   {% endfor %}
@@ -25,7 +24,6 @@
 {# ---------- BUTTONS ---------- #}
 <p>
   <a class="btn" href="{% url create_url %}">+ Add {{ item_name|lower }}</a>
-  {# query_string = search + filters, so the print page has the same rows #}
   <a class="btn btn-grey" target="_blank"
      href="{% url print_url %}?{{ query_string }}">Print list</a>
 </p>
@@ -41,12 +39,10 @@
   <tr>
     {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
     <td>
-      {# NEW: the View link appears only if the entity has a detail page #}
-      {% if detail_url %}
-        <a href="{% url detail_url row.obj.pk %}">View</a> |
-      {% endif %}
-      <a href="{% url update_url row.obj.pk %}">Edit</a> |
-      <a href="{% url delete_url row.obj.pk %}">Delete</a>
+      {# CHANGE: the links are ready-made URLs built in the view #}
+      {% if row.detail_link %}<a href="{{ row.detail_link }}">View</a> |{% endif %}
+      <a href="{{ row.update_link }}">Edit</a> |
+      <a href="{{ row.delete_link }}">Delete</a>
     </td>
   </tr>
   {% empty %}

@@ -54,16 +54,25 @@
 <body>
 
   {# ---------- MENU ---------- #}
-  <nav>
-    {# {% url 'sec1:...' %} uses the URL names from sec1/urls.py #}
+    <nav>
     <a href="{% url 'sec1:residence_list' %}">Residences</a>
+    <a href="{% url 'sec1:building_list' %}">Buildings</a>
+    <a href="{% url 'sec1:floor_list' %}">Floors</a>
+    <a href="{% url 'sec1:flat_list' %}">Flats</a>
+    <a href="{% url 'sec1:room_list' %}">Rooms</a>
+    <a href="{% url 'sec1:accommodation_type_list' %}">Accommodation types</a>
+    <a href="{% url 'sec1:facility_list' %}">Facilities</a>
+    <a href="{% url 'sec1:pricing_list' %}">Pricing</a>
     <a href="{% url 'sec1:university_list' %}">Universities</a>
     <a href="{% url 'sec1:period_list' %}">Academic periods</a>
-    <a href="{% url 'sec1:accommodation_type_list' %}">Accommodation types</a>
+    <a href="{% url 'sec1:student_list' %}">Students</a>
+    <a href="{% url 'sec1:guarantor_list' %}">Guarantors</a>
+    <a href="{% url 'sec1:guarantee_list' %}">Guarantees</a>
+    <a href="{% url 'sec1:status_list' %}">Statuses</a>
+    <a href="{% url 'sec1:incident_category_list' %}">Incident categories</a>
+    <a href="{% url 'sec1:complaint_type_list' %}">Complaint types</a>
 
-    {# Show the user name and role only if someone is logged in #}
     {% if user.is_authenticated %}
-      {# get_role_display = readable role, example "Residence Manager" #}
       <span class="user">{{ user.username }} ({{ user.get_role_display }})</span>
     {% endif %}
   </nav>

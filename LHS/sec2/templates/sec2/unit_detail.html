@@ -1,0 +1,35 @@
+<h1>{{ unit.code }} — {{ unit.get_unit_type_display }}</h1>
+
+<p><strong>Residence:</strong> {{ unit.residence }}</p>
+<p><strong>Status:</strong> {{ unit.get_current_status_display }}</p>
+<p><strong>Capacity:</strong> {{ unit.capacity }}</p>
+<p><strong>Private bathroom:</strong> {{ unit.has_private_bathroom|yesno:"Yes,No" }}</p>
+<p><strong>Step-free access:</strong> {{ unit.has_step_free_access|yesno:"Yes,No" }}</p>
+<p><strong>Facilities:</strong> {{ unit.facilities|default:"—" }}</p>
+<p><strong>Reference rate:</strong> £{{ unit.reference_rate }}</p>
+
+<hr>
+
+<h2>Estimate Cost of Stay</h2>
+
+<form method="get">
+    {{ form.as_p }}
+    <button type="submit">Calculate Estimate</button>
+</form>
+
+{% if searched %}
+    <h3>Cost Estimate</h3>
+    {% for est in estimates %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p><strong>Rate type:</strong> {{ est.period_unit }} (£{{ est.rate_per_period }})</p>
+            <p><strong>Billable periods:</strong> {{ est.billable_periods }} {{ est.unit_label }}</p>
+            <p><strong>Estimated rent:</strong> £{{ est.estimated_rent }}</p>
+            <p><strong>Security deposit (separate from rent):</strong> £{{ est.security_deposit }}</p>
+            <p><strong>Included bills:</strong> {{ est.included_bills|join:", "|default:"None" }}</p>
+        </div>
+    {% empty %}
+        <p>No active rate found for this residence, unit type, and arrival date.</p>
+    {% endfor %}
+{% endif %}
+
+<p><a href="{% url 'sec2:search_accommodation' %}">Back to search</a></p>

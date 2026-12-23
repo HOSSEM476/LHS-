@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Review Guarantor{% endblock %}
+{% block content %}
+<h2>Review Guarantor Verification</h2>
+<p><strong>Student:</strong> {{ link.student }}</p>
+<p><strong>Guarantor:</strong> {{ link.guarantor }}</p>
+<p><strong>Relationship:</strong> {{ link.relationship }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Verification</button>
+    <a href="{% url 'sec3:guarantors_student' link.student.pk %}">Back</a>
+</form>
+{% endblock %}

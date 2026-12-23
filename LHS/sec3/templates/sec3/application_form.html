@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}New Application{% endblock %}
+{% block content %}
+<h2>Submit Accommodation Application</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if students %}
+    <p>
+        <label for="student_id">Student (Staff / Reception):</label>
+        <select name="student_id" id="student_id">
+            {% for s in students %}
+            <option value="{{ s.pk }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    {% endif %}
+
+    <h3>Application Details</h3>
+    {{ form.as_p }}
+
+    <h3>Ranked Accommodation Choices</h3>
+    {{ formset.management_form }}
+    {% for choice_form in formset %}
+    <fieldset style="margin-bottom: 12px;">
+        <legend>Choice {{ forloop.counter }}</legend>
+        {{ choice_form.as_p }}
+    </fieldset>
+    {% endfor %}
+
+    <button type="submit">Submit Application</button>
+    <a href="{% url 'sec3:application_list' %}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Review Application #{{ application.pk }}{% endblock %}
+{% block content %}
+<h2>Review Application #{{ application.pk }}</h2>
+<p><strong>Student:</strong> {{ application.student }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Decision</button>
+    <a href="{% url 'sec3:application_detail' application.pk %}">Cancel</a>
+</form>
+{% endblock %}

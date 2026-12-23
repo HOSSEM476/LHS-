@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Applications</h1>
+
+  <p>
+    <a href="{% url 'sec3:application_create' %}">New Application</a>
+  </p>
+
+  {% if applications %}
+    <table border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Arrival Date</th>
+          <th>Requested Period</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+          <tr>
+            <td>{{ app.pk }}</td>
+            <td>{{ app.student }}</td>
+            <td>{{ app.arrival_date }}</td>
+            <td>{{ app.requested_period }}</td>
+            <td>{{ app.status|default:"Pending" }}</td>
+            <td>
+              <a href="{% url 'sec3:application_detail' app.pk %}">Details</a>
+              {% if request.user.is_superuser or request.user.role == "ACCOMMODATION_OFFICER" or request.user.role == "RESIDENCE_MANAGER" or request.user.role == "RECEPTION" %}
+                | <a href="{% url 'sec3:application_review' app.pk %}">Review</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No applications found.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Guarantors{% endblock %}
+{% block content %}
+<h2>Guarantors Management</h2>
+{% if student %}<p><strong>Student:</strong> {{ student }}</p>{% endif %}
+
+<h3>Linked Guarantors</h3>
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Guarantor</th>
+            <th>Relationship</th>
+            <th>Verification Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for link in links %}
+        <tr>
+            <td>{{ link.guarantor }}</td>
+            <td>{{ link.relationship }}</td>
+            <td>{{ link.verification_status }}</td>
+            <td><a href="{% url 'sec3:guarantor_review' link.student_id link.guarantor_id %}">Review</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No guarantors linked yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Create New Guarantor & Link</h3>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="create_guarantor">
+    {{ guarantor_form.as_p }}
+    {{ link_form.as_p }}
+    <button type="submit">Create & Link</button>
+</form>
+
+<h3>Link Existing Guarantor</h3>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="link_existing">
+    {{ link_form.as_p }}
+    <button type="submit">Link Existing</button>
+</form>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Student Profile{% endblock %}
+{% block content %}
+<h2>Student Profile</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Profile</button>
+</form>
+
+<p>
+    <a href="/">Back to Dashboard</a> |
+    <a href="{% url 'sec3:upload_document' %}">Upload Document</a> |
+    <a href="{% url 'sec3:guarantors' %}">Manage Guarantors</a> |
+    <a href="{% url 'sec3:application_create' %}">New Application</a>
+</p>
+
+<h3>Uploaded Documents</h3>
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>File</th>
+            <th>Uploaded At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doc in documents %}
+        <tr>
+            <td>{{ doc.get_doc_type_display }}</td>
+            <td>{% if doc.file %}<a href="{{ doc.file.url }}" target="_blank">{{ doc.file.name }}</a>{% endif %}</td>
+            <td>{{ doc.uploaded_at }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No documents uploaded yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Applications History</h3>
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Arrival Date</th>
+            <th>Period</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.pk }}</td>
+            <td>{{ app.arrival_date }}</td>
+            <td>{{ app.requested_period }}</td>
+            <td>{{ app.status|default:"Pending" }}</td>
+            <td><a href="{% url 'sec3:application_detail' app.pk %}">View</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No applications submitted yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

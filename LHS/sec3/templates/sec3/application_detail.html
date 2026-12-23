@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Application #{{ application.pk }}{% endblock %}
+{% block content %}
+<h2>Application #{{ application.pk }}</h2>
+
+<ul>
+    <li><strong>Student:</strong> {{ application.student }}</li>
+    <li><strong>Source Channel:</strong> {{ application.get_source_channel_display }}</li>
+    <li><strong>Preferred Residence:</strong> {{ application.preferred_residence|default:"-" }}</li>
+    <li><strong>Preferred Borough:</strong> {{ application.preferred_borough|default:"-" }}</li>
+    <li><strong>Accommodation Type:</strong> {{ application.accommodation_type }}</li>
+    <li><strong>Arrival Date:</strong> {{ application.arrival_date }}</li>
+    <li><strong>Requested Period:</strong> {{ application.requested_period }}</li>
+    <li><strong>Indicative Budget:</strong> {{ application.indicative_budget|default:"-" }}</li>
+    <li><strong>Status:</strong> {{ application.status|default:"Pending" }}</li>
+    <li><strong>Officer Comments:</strong> {{ application.officer_comments|default:"-" }}</li>
+    <li><strong>Rejection Reason:</strong> {{ application.rejection_reason|default:"-" }}</li>
+    <li><strong>Decision Date:</strong> {{ application.decision_date|default:"-" }}</li>
+</ul>
+
+<p>
+    <a href="{% url 'sec3:application_list' %}">Back to List</a>
+    {% if request.user.is_superuser or request.user.role == "ACCOMMODATION_OFFICER" or request.user.role == "RESIDENCE_MANAGER" or request.user.role == "RECEPTION" %}
+    | <a href="{% url 'sec3:guarantor_review' link.student_id link.guarantor_id %}\">Review Application</a>
+    | <a href="{% url 'sec3:guarantors_student' application.student.pk %}">Student Guarantors</a>
+    {% endif %}
+</p>
+
+<h3>Ranked Choices</h3>
+<ul>
+    {% for choice in application.choices.all %}
+    <li>
+        Rank {{ choice.rank }}:
+        {{ choice.residence|default:"Any Residence" }} /
+        {{ choice.accommodation_type|default:"Any Type" }} /
+        {{ choice.room|default:"Any Room" }}
+        {% if choice.notes %}({{ choice.notes }}){% endif %}
+    </li>
+    {% empty %}
+    <li>No ranked choices added.</li>
+    {% endfor %}
+</ul>
+
+<h3>Guarantors Linked to Student</h3>
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Guarantor</th>
+            <th>Relationship</th>
+            <th>Verification Status</th>
+            <th>Review</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for link in guarantees %}
+        <tr>
+            <td>{{ link.guarantor }}</td>
+            <td>{{ link.relationship }}</td>
+            <td>{{ link.verification_status }}</td>
+            <td>
+                {% if request.user.is_superuser or request.user.role == "ACCOMMODATION_OFFICER" or request.user.role == "RESIDENCE_MANAGER" or request.user.role == "RECEPTION" %}
+                <a href="{% url 'sec3:guarantor_review' link.pk %}">Update Status</a>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No guarantors linked.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Status History</h3>
+<ul>
+    {% for log in logs %}
+    <li>
+        {{ log.changed_at }}:
+        {{ log.old_status|default:"-" }} &rarr; {{ log.new_status|default:"-" }}
+        {% if log.comment %}({{ log.comment }}){% endif %}
+    </li>
+    {% empty %}
+    <li>No status changes recorded yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

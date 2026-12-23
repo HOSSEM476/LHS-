@@ -14,4 +14,4 @@ def role_required(*allowed_roles):
                 return view_func(request, *args, **kwargs)
             raise PermissionDenied("You do not have permission to access this page.")
         return _wrapped_view
-    return decorator
+    return decorator

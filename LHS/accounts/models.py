@@ -15,4 +15,4 @@ class User(AbstractUser):
         max_length=30,
         choices=Role.choices,
         default=Role.STUDENT,
-    )
+    )

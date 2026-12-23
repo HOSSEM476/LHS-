@@ -1,0 +1,39 @@
+<h1>Search Accommodation</h1>
+
+<form method="get">
+
+    {{ form.as_p }}
+
+    <button type="submit">Search</button>
+
+</form>
+
+
+<h2>Search Results</h2>
+
+{% for unit in units %}
+
+    <div>
+        <h3>{{ unit.code }}</h3>
+
+        <p>Residence: {{ unit.residence }}</p>
+
+        <p>Type: {{ unit.get_unit_type_display }}</p>
+
+        <p>Capacity: {{ unit.capacity }}</p>
+
+        <p>Private bathroom: {{ unit.has_private_bathroom }}</p>
+
+        <p>Reference rate: {{ unit.reference_rate }}</p>
+    </div>
+<p>
+    <a href="{% url 'sec2:unit_detail' unit.id %}">View details &amp; estimate cost</a>
+</p>
+
+{% empty %}
+
+    <p>No accommodation units found.</p>
+
+
+
+{% endfor %}

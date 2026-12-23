@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# "residence" is the name we set with context_object_name in the view #}
+<h1>{{ residence.name }} ({{ residence.code }})</h1>
+
+<p><b>Address:</b> {{ residence.address }}</p>
+<p><b>Borough:</b> {{ residence.borough }} | <b>Postcode:</b> {{ residence.postcode }}</p>
+<p><b>Phone:</b> {{ residence.phone }} | <b>Email:</b> {{ residence.email }}</p>
+<p><b>Status:</b> {{ residence.status }}</p>
+<p><b>Manager:</b> {{ residence.manager|default:"-" }}</p>
+<p><b>Coordinates:</b> {{ residence.latitude|default:"-" }}, {{ residence.longitude|default:"-" }}</p>
+
+{# related_name="buildings" (in the Building model) gives us residence.buildings #}
+<h3>Buildings</h3>
+<ul>
+  {% for b in residence.buildings.all %}
+    <li>{{ b.name }}</li>
+  {% empty %}
+    <li>No buildings yet.</li>
+  {% endfor %}
+</ul>
+
+{# related_name="facilities" (in the SharedFacility model) gives us residence.facilities #}
+<h3>Shared facilities</h3>
+<ul>
+  {% for f in residence.facilities.all %}
+    <li>{{ f.name }} ({{ f.type }})</li>
+  {% empty %}
+    <li>No facilities yet.</li>
+  {% endfor %}
+</ul>
+
+<p>
+  <a class="btn" href="{% url 'sec1:residence_update' residence.pk %}">Edit</a>
+
+  {# Deactivate changes data, so it must be a POST form with the CSRF token #}
+  <form method="post" action="{% url 'sec1:residence_deactivate' residence.pk %}" style="display:inline">
+    {% csrf_token %}
+    <button class="btn btn-grey" type="submit">Deactivate</button>
+  </form>
+
+  <a class="btn btn-danger" href="{% url 'sec1:residence_delete' residence.pk %}">Delete</a>
+  <a class="btn btn-grey" href="{% url 'sec1:residence_list' %}">Back</a>
+</p>
+{% endblock %}

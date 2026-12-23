@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+{# ---------- SEARCH + FILTERS ---------- #}
+<form method="get" style="margin-bottom:16px">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search...">
+
+  {% for f in filter_boxes %}
+    <select name="{{ f.name }}">
+      <option value="">All: {{ f.label|lower }}</option>
+      {% for opt in f.options %}
+        <option value="{{ opt.value }}" {% if opt.selected %}selected{% endif %}>{{ opt.text }}</option>
+      {% endfor %}
+    </select>
+  {% endfor %}
+
+  <button class="btn" type="submit">Search</button>
+  <a class="btn btn-grey" href="{% url list_url %}">Reset</a>
+</form>
+
+{# ---------- BUTTONS ---------- #}
+<p>
+  <a class="btn" href="{% url create_url %}">+ Add {{ item_name|lower }}</a>
+  <a class="btn btn-grey" target="_blank"
+     href="{% url print_url %}?{{ query_string }}">Print list</a>
+</p>
+
+{# ---------- TABLE ---------- #}
+<table>
+  <tr>
+    {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+    <th>Actions</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+    <td>
+      {# CHANGE: the links are ready-made URLs built in the view #}
+      {% if row.detail_link %}<a href="{{ row.detail_link }}">View</a> |{% endif %}
+      <a href="{{ row.update_link }}">Edit</a> |
+      <a href="{{ row.delete_link }}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="{{ headers|length|add:1 }}">No records found.</td></tr>
+  {% endfor %}
+</table>
+
+{# ---------- PAGES ---------- #}
+{% if is_paginated %}
+<p>
+  {% if page_obj.has_previous %}
+    <a href="?{{ query_string }}&page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?{{ query_string }}&page={{ page_obj.next_page_number }}">Next &raquo;</a>
+  {% endif %}
+</p>
+{% endif %}
+{% endblock %}

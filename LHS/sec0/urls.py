@@ -5,4 +5,4 @@ app_name = "sec0"
 
 urlpatterns = [
     path("", views.dashboard_view, name="dashboard"),
-]
+]

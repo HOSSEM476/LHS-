@@ -1,0 +1,28 @@
+{# Standalone page (no menu) so the printed paper is clean #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }} - print</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; font-size: 13px; }
+    th { background: #eee; }
+    /* Hidden when the page is printed */
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <h2>London Student Living - {{ title }}</h2>
+  <button class="no-print" onclick="window.print()">Print</button>
+
+  <table>
+    <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+    {# paginate_by = None, so "rows" contains ALL the records #}
+    {% for row in rows %}
+    <tr>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

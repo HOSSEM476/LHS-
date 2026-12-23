@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ student }}{% endblock %}
+
+{% block content %}
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+
+<p><b>Student number:</b> {{ student.student_number }}</p>
+<p><b>Email:</b> {{ student.email }} | <b>Phone:</b> {{ student.phone }}</p>
+<p><b>Current address:</b> {{ student.address }}</p>
+<p><b>University:</b> {{ student.university.name }} | <b>Academic period:</b> {{ student.period.label }}</p>
+<p><b>Course:</b> {{ student.course }} ({{ student.study_level }})</p>
+<p><b>Course start:</b> {{ student.course_start_date }} | <b>Arrival in London:</b> {{ student.arrival_date }}</p>
+<p><b>Emergency contact:</b> {{ student.emergency_contact_name }} - {{ student.emergency_contact_phone }}</p>
+<p><b>Login account:</b> {{ student.user.username }}</p>
+
+<h3>Guarantors</h3>
+<table>
+  <tr><th>Guarantor</th><th>Relationship</th><th>Verification</th><th>Actions</th></tr>
+  {# "guarantees" comes from StudentDetailView #}
+  {% for g in guarantees %}
+  <tr>
+    <td>{{ g.guarantor }}</td>
+    <td>{{ g.relationship }}</td>
+    <td>{{ g.verification_status }}</td>
+    <td>
+      {# The URL needs 2 ids: the student and the guarantor #}
+      <a href="{% url 'sec1:guarantee_update' g.student_id g.guarantor_id %}">Edit</a> |
+      <a href="{% url 'sec1:guarantee_delete' g.student_id g.guarantor_id %}">Remove</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No guarantor yet.</td></tr>
+  {% endfor %}
+</table>
+
+<p>
+  {# ?student=5 pre-selects this student in the form #}
+  <a class="btn" href="{% url 'sec1:guarantee_create' %}?student={{ student.pk }}">+ Add guarantor</a>
+  <a class="btn" href="{% url 'sec1:student_update' student.pk %}">Edit student</a>
+  <a class="btn btn-grey" href="{% url 'sec1:student_list' %}">Back</a>
+</p>
+{% endblock %}

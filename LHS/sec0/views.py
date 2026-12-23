@@ -1,7 +1,14 @@
-from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-
+from django.contrib.auth.decorators import login_required
+from .models import UserShortcut
 # Create your views here.
+
+DEFAULT_SHORTCUTS = [
+    {"label": "New Reservation", "url": "#"},
+    {"label": "Applications", "url": "#"},
+    {"label": "Rooms", "url": "#"},
+    {"label": "Maintenance", "url": "#"},
+]
 
 
 @login_required
@@ -19,4 +26,9 @@ def dashboard_view(request):
         "open_work_orders": 0,
         "urgent_issues": 0,
     }
-    return render(request, "sec0/dashboard.html", {"stats": stats})
+    context = {
+        "stats": stats,
+        "default_shortcuts": DEFAULT_SHORTCUTS,
+    }
+    return render(request, "sec0/dashboard.html", context)
+

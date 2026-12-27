@@ -21,5 +21,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("", include("sec0.urls")),
+<<<<<<< HEAD
     path("", include("sec2.urls")),
 ]
+=======
+    path("sec1/", include("sec1.urls")),
+]
+>>>>>>> ec6966a5098b3a896f8de01343d969bba5293b0f

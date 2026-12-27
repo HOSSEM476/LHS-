@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete{% endblock %}
+
+{% block content %}
+<h1>Delete {{ item_name|lower }}</h1>
+
+{# {{ object }} shows the __str__ of the record (example: the university name) #}
+<p>Are you sure you want to delete <b>{{ object }}</b>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes, delete</button>
+  <a class="btn btn-grey" href="{% url list_url %}">Cancel</a>
+</form>
+{% endblock %}

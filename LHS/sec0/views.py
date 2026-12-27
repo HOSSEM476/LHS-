@@ -1,12 +1,14 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
+from django.urls import reverse_lazy
 # Create your views here.
 
 DEFAULT_SHORTCUTS = [
-    {"label": "New Reservation", "url": "#"},
+    {"label": "New Reservation", "url": reverse_lazy("sec2:accommodation_search")},
     {"label": "Applications", "url": "#"},
     {"label": "Rooms", "url": "#"},
     {"label": "Maintenance", "url": "#"},
+    
 ]
 
 

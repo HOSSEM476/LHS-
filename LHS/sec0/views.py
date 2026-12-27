@@ -4,7 +4,7 @@ from .models import UserShortcut
 # Create your views here.
 
 DEFAULT_SHORTCUTS = [
-    {"label": "New Reservation", "url": "#"},
+    {"label": "Browse", "url": "search/"},
     {"label": "Applications", "url": "#"},
     {"label": "Rooms", "url": "#"},
     {"label": "Maintenance", "url": "#"},

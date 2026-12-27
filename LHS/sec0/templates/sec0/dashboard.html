@@ -151,7 +151,6 @@
         <section class="sidebar-card">
             <h2>Quick Access</h2>
             <ul>
-                <li><a href="{% url 'admin:index' %}">Admin Panel</a></li>
                 {% for item in default_shortcuts %}
                     <li><a href="{{ item.url }}">{{ item.label }}</a></li>
                 {% endfor %}

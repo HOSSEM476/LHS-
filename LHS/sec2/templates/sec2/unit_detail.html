@@ -1,3 +1,32 @@
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if shortlisted_units %}
+    <div style="border: 1px solid #333; padding: 10px; margin-bottom: 15px;">
+        <h3>My Application Choices ({{ shortlisted_units|length }})</h3>
+        <ol>
+            {% for item in shortlisted_units %}
+                <li>
+                    {{ item.code }} — {{ item.residence }}
+                    <form method="post" action="{% url 'sec2:remove_from_shortlist' item.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit">Remove</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ol>
+      {% comment %}
+<p><a href="{% url 'sec3:create_application' %}?unit={{ unit.id }}">Apply for this unit now</a></p>
+{% endcomment %}
+    </div>
+{% endif %}
+
 <h1>{{ unit.code }} — {{ unit.get_unit_type_display }}</h1>
 
 <p><strong>Residence:</strong> {{ unit.residence }}</p>
@@ -7,6 +36,20 @@
 <p><strong>Step-free access:</strong> {{ unit.has_step_free_access|yesno:"Yes,No" }}</p>
 <p><strong>Facilities:</strong> {{ unit.facilities|default:"—" }}</p>
 <p><strong>Reference rate:</strong> £{{ unit.reference_rate }}</p>
+
+{% if unit.id in shortlisted_ids %}
+    <p><strong>✓ Already in your application choices</strong></p>
+{% else %}
+    <form method="post" action="{% url 'sec2:add_to_shortlist' unit.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit">+ Add to my choices</button>
+    </form>
+{% endif %}
+
+{% comment %}
+<p><a href="{% url 'sec3:create_application' %}?unit={{ unit.id }}">Apply for this unit now</a></p>
+{% endcomment %}
 
 <hr>
 

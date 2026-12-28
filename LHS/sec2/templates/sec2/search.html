@@ -1,39 +1,64 @@
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if shortlisted_units %}
+    <div style="border: 1px solid #333; padding: 10px; margin-bottom: 15px;">
+        <h3>My Application Choices ({{ shortlisted_units|length }})</h3>
+        <ol>
+            {% for item in shortlisted_units %}
+                <li>
+                    {{ item.code }} — {{ item.residence }} ({{ item.get_unit_type_display }})
+                    <form method="post" action="{% url 'sec2:remove_from_shortlist' item.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit">Remove</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ol>
+        {% comment %}
+<p><a href="{% url 'sec3:create_application' %}">Continue to Application &rarr;</a></p>
+{% endcomment %}
+    </div>
+{% endif %}
+
 <h1>Search Accommodation</h1>
 
 <form method="get">
-
     {{ form.as_p }}
-
     <button type="submit">Search</button>
-
 </form>
-
 
 <h2>Search Results</h2>
 
 {% for unit in units %}
-
-    <div>
+    <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
         <h3>{{ unit.code }}</h3>
-
         <p>Residence: {{ unit.residence }}</p>
-
         <p>Type: {{ unit.get_unit_type_display }}</p>
-
         <p>Capacity: {{ unit.capacity }}</p>
+        <p>Private bathroom: {{ unit.has_private_bathroom|yesno:"Yes,No" }}</p>
+        <p>Reference rate: £{{ unit.reference_rate }}</p>
 
-        <p>Private bathroom: {{ unit.has_private_bathroom }}</p>
+        <p>
+            <a href="{% url 'sec2:unit_detail' unit.id %}">View details &amp; estimate cost</a>
+        </p>
 
-        <p>Reference rate: {{ unit.reference_rate }}</p>
+        {% if unit.id in shortlisted_ids %}
+            <p><strong>✓ Added to your choices</strong></p>
+        {% else %}
+            <form method="post" action="{% url 'sec2:add_to_shortlist' unit.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit">+ Add to my choices</button>
+            </form>
+        {% endif %}
     </div>
-<p>
-    <a href="{% url 'sec2:unit_detail' unit.id %}">View details &amp; estimate cost</a>
-</p>
-
 {% empty %}
-
     <p>No accommodation units found.</p>
-
-
-
 {% endfor %}
